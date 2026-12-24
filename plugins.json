@@ -15,8 +15,8 @@
       ],
       "entryClass": "com.kizaku.extensions.MangaFireZakuProvider",
       "packageUrl": "dist/mangafire.zaku",
-      "sha256": "9bb9c0e3bad81b575b98ea3bab3b76a4c5a7fe8328bba86ad86e596f49e110b0",
-      "fileSize": 15434,
+      "sha256": "13646c968716d2e675a70edec80e32a4844f9384c149e3b2f0c4a4abaa4e8270",
+      "fileSize": 11245,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/mangafire.png",
@@ -40,8 +40,8 @@
       ],
       "entryClass": "com.kizaku.extensions.AnimePaheZakuProvider",
       "packageUrl": "dist/animepahe.zaku",
-      "sha256": "daceed3218ee238ba1e49f55e0e4f4d844d751d977706e447593455e0ba83c07",
-      "fileSize": 15291,
+      "sha256": "3f120ca6778b0ed9926cf775b481152b5798a72f6d05e41303dae494ba218e88",
+      "fileSize": 16986,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/animepahe.png",
@@ -65,8 +65,8 @@
       ],
       "entryClass": "com.kizaku.extensions.BlakiteZakuProvider",
       "packageUrl": "dist/blakitecine.zaku",
-      "sha256": "a46a7e4a4a422e91162694cd6845b6e4e5b3cb558509838d827d979cdd381ef5",
-      "fileSize": 10580,
+      "sha256": "3ed55cb8a3c3c3f5d8438f5d89d4bbecc36fe618acb49876c88a82598bff7624",
+      "fileSize": 12339,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/blakite.png",
@@ -88,8 +88,8 @@
       ],
       "entryClass": "com.kizaku.extensions.RoyalRoadZakuProvider",
       "packageUrl": "dist/royalroad.zaku",
-      "sha256": "13e86d066cb9140e8c025328dd320dc09a12bc6b0ba0e7bec00c38cfaa628b07",
-      "fileSize": 8284,
+      "sha256": "591d631e119ccd5488528dcb018b0a9b775d7d3884309d22f43736913931b355",
+      "fileSize": 13330,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/novels.png",
