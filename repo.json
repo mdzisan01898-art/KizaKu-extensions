@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "engine": "kizaku",
+  "extensionFormat": ".zaku",
+  "repoId": "kizaku-official-extensions",
+  "name": "KizaKu Extension Repository",
+  "description": "Official .zaku providers for Manga, Anime, Movies, Series & Novels",
+  "manifestVersion": 1,
+  "pluginListUrl": "plugins.json",
+  "iconMedia": {
+    "imageUrl": "https://raw.githubusercontent.com/mdzisan01898-art/KizaKu-extensions/main/icons/repo.png",
+    "preferredShape": "squircle"
+  },
+  "developers": [
+    {
+      "id": "mdzisan01898-art",
+      "displayName": "KizaKu Team",
+      "handle": "mdzisan01898-art",
+      "role": "Maintainer",
+      "github": "https://github.com/mdzisan01898-art",
+      "profileMedia": {
+        "imageUrl": "https://raw.githubusercontent.com/mdzisan01898-art/KizaKu-extensions/main/icons/repo.png",
+        "preferredShape": "circle"
+      }
+    }
+  ]
+}
