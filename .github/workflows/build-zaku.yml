@@ -33,7 +33,7 @@ jobs:
           curl -fsSL -o .deps/okio.jar https://repo1.maven.org/maven2/com/squareup/okio/okio-jvm/3.9.0/okio-jvm-3.9.0.jar
           curl -fsSL -o .deps/jsoup.jar https://repo1.maven.org/maven2/org/jsoup/jsoup/1.18.3/jsoup-1.18.3.jar
           curl -fsSL -o .deps/coroutines-core.jar https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.jar
-          curl -fsSL -o .deps/kotlin-stdlib.jar .deps/kotlinc/lib/kotlin-stdlib.jar
+          cp .deps/kotlinc/lib/kotlin-stdlib.jar .deps/kotlin-stdlib.jar
 
       - name: Compile SDK & package each .zaku provider (classes.dex)
         run: |
