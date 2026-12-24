@@ -10,11 +10,13 @@
       "apiVersion": 1,
       "baseUrl": "https://mangafire.to",
       "language": "en",
-      "categories": ["Manga"],
+      "categories": [
+        "Manga"
+      ],
       "entryClass": "com.kizaku.extensions.MangaFireZakuProvider",
       "packageUrl": "dist/mangafire.zaku",
-      "sha256": "COMPUTED_BY_CI",
-      "fileSize": 0,
+      "sha256": "9bb9c0e3bad81b575b98ea3bab3b76a4c5a7fe8328bba86ad86e596f49e110b0",
+      "fileSize": 15434,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/mangafire.png",
@@ -31,11 +33,15 @@
       "apiVersion": 1,
       "baseUrl": "https://animepahe.ch",
       "language": "en",
-      "categories": ["Anime", "Series", "Movie"],
+      "categories": [
+        "Anime",
+        "Series",
+        "Movie"
+      ],
       "entryClass": "com.kizaku.extensions.AnimePaheZakuProvider",
       "packageUrl": "dist/animepahe.zaku",
-      "sha256": "COMPUTED_BY_CI",
-      "fileSize": 0,
+      "sha256": "daceed3218ee238ba1e49f55e0e4f4d844d751d977706e447593455e0ba83c07",
+      "fileSize": 15291,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/animepahe.png",
@@ -52,11 +58,15 @@
       "apiVersion": 1,
       "baseUrl": "https://www.blakiteanime.buzz",
       "language": "multi",
-      "categories": ["Movie", "Series", "Anime"],
+      "categories": [
+        "Movie",
+        "Series",
+        "Anime"
+      ],
       "entryClass": "com.kizaku.extensions.BlakiteZakuProvider",
       "packageUrl": "dist/blakitecine.zaku",
-      "sha256": "COMPUTED_BY_CI",
-      "fileSize": 0,
+      "sha256": "a46a7e4a4a422e91162694cd6845b6e4e5b3cb558509838d827d979cdd381ef5",
+      "fileSize": 10580,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/blakite.png",
@@ -73,11 +83,13 @@
       "apiVersion": 1,
       "baseUrl": "https://www.royalroad.com",
       "language": "en",
-      "categories": ["Novel"],
+      "categories": [
+        "Novel"
+      ],
       "entryClass": "com.kizaku.extensions.RoyalRoadZakuProvider",
       "packageUrl": "dist/royalroad.zaku",
-      "sha256": "COMPUTED_BY_CI",
-      "fileSize": 0,
+      "sha256": "13e86d066cb9140e8c025328dd320dc09a12bc6b0ba0e7bec00c38cfaa628b07",
+      "fileSize": 8284,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "icons/novels.png",
