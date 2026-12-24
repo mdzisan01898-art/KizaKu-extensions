@@ -35,7 +35,8 @@ data class ZakuMediaCard(
     val type: ZakuMediaType,
     val year: Int? = null,
     val qualityBadge: String? = null,
-    val latestEpisode: String? = null
+    val latestEpisode: String? = null,
+    val posterHeaders: Map<String, String> = emptyMap()
 )
 
 data class ZakuHomeShelf(
