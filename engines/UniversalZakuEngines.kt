@@ -404,10 +404,12 @@ abstract class GenericVideoZakuEngine(
     }
 
     private fun extractDirectFromHtml(html: String, referer: String, srv: String, out: MutableList<ZakuVideoStream>) {
+        // STRICT: Only extract streams from real packed JS players — NEVER scrape arbitrary
+        // promo/ad .mp4 tags embedded in the webpage HTML (fixes fake 02:08 videos!).
         val packed = unpackPacker(html)
-        val haystack = if (packed.isNotBlank()) "$html\n$packed" else html
+        if (packed.isBlank()) return
         Regex("https?://[^\"'\\s<>\\\\]+\\.(?:m3u8|mp4)(?:\\?[^\"'\\s<>\\\\]*)?", RegexOption.IGNORE_CASE)
-            .findAll(haystack).map { it.value.replace("\\/", "/") }.distinct().take(6).forEach { m ->
+            .findAll(packed).map { it.value.replace("\\/", "/") }.distinct().take(4).forEach { m ->
                 out += ZakuVideoStream(
                     url = m,
                     serverName = "$srv • Direct",

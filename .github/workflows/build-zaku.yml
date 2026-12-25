@@ -61,11 +61,15 @@ jobs:
           for kt in providers/src/main/kotlin/com/kizaku/extensions/*.kt; do
             cls=$(basename "$kt" .kt)
             case "$cls" in
-              MangaFireZakuProvider) id="mangafire" ;;
-              AnimePaheZakuProvider) id="animepahe" ;;
-              BlakiteZakuProvider)   id="blakitecine" ;;
-              RoyalRoadZakuProvider) id="royalroad" ;;
-              BilibiliZakuProvider)  id="bilibili" ;;
+              MangaFireZakuProvider)     id="mangafire" ;;
+              AnimePaheZakuProvider)     id="animepahe" ;;
+              BlakiteZakuProvider)       id="blakitecine" ;;
+              RoyalRoadZakuProvider)     id="royalroad" ;;
+              BilibiliZakuProvider)      id="bilibili" ;;
+              FreeWebNovelZakuProvider)  id="freewebnovel" ;;
+              NovelBinZakuProvider)      id="novelbin" ;;
+              AnimeXinZakuProvider)      id="animexin" ;;
+              DonghuaStreamZakuProvider) id="donghuastream" ;;
               *) continue ;;
             esac
             echo "=== Building flagship $id.zaku ($cls) ==="
@@ -123,7 +127,7 @@ jobs:
           python3 - <<'PY'
           import json, zipfile, hashlib, os, glob
 
-          FLAGSHIP = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili"}
+          FLAGSHIP = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream"}
           with open("plugins.json") as f:
               data = json.load(f)
           active_ids = {p["id"] for p in data["plugins"]}

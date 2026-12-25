@@ -22,8 +22,13 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-FLAGSHIP_IDS = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili"}
-FLAGSHIP_HOSTS = {"mangafire.to", "animepahe.ch", "blakiteanime.buzz", "www.blakiteanime.buzz", "royalroad.com", "www.royalroad.com", "bilibili.tv", "www.bilibili.tv"}
+FLAGSHIP_IDS = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream"}
+FLAGSHIP_HOSTS = {
+    "mangafire.to", "animepahe.ch", "blakiteanime.buzz", "www.blakiteanime.buzz",
+    "royalroad.com", "www.royalroad.com", "bilibili.tv", "www.bilibili.tv",
+    "freewebnovel.com", "www.freewebnovel.com", "novelbin.com", "www.novelbin.com",
+    "animexin.dev", "www.animexin.dev", "donghuastream.org", "www.donghuastream.org",
+}
 
 BLOCK_HOSTS = {
     "youtube.com", "youtu.be", "crunchyroll.com", "netflix.com", "disneyplus.com", "hulu.com",
@@ -206,24 +211,19 @@ def probe_candidate(c):
         return None
 
     cat = c["category"]
-    flavor = "GENERIC"
-    if cat == "Manga":
-        if "wp-manga" in low or "madara" in low or "page-item-detail" in low:
-            flavor = "MADARA"
-        elif "themesia" in low or "class=\"bsx\"" in low or "class=\"utao\"" in low or "mangareader" in low:
-            flavor = "THEMESIA"
-        elif not any(k in low for k in ("/manga", "/comic", "/manhwa", "/series", "/title", "/chapter")):
-            return None
-    elif cat in ("Anime", "Movie", "Series"):
-        if "dooplay" in low or "class=\"item movies\"" in low or "class=\"poster\"" in low:
-            flavor = "DOOPLAY"
-        elif "class=\"bsx\"" in low or "animestream" in low or "eplister" in low:
-            flavor = "THEMESIA"
-        elif not any(k in low for k in ("/anime", "/watch", "/movie", "/series", "/episode", "/show", "/drama", "/film")):
-            return None
-    elif cat == "Novel":
-        if not any(k in low for k in ("/novel", "/book", "/fiction", "/chapter", "/story", "/read")):
-            return None
+    # STRICT QUALITY RULE:
+    # NEVER publish unverified GENERIC Anime/Movie/Series/Novel stubs that return
+    # empty catalogs, 404 details, Episodes (0), or fake promo/ad videos!
+    # Anime, Movie, Series & Novel sites are strictly hand-crafted & E2E-verified.
+    # The bot auto-discovers & verifies real MADARA/THEMESIA Manga & Manhwa sites only.
+    if cat != "Manga":
+        return None
+    if "wp-manga" in low or "madara" in low or "page-item-detail" in low:
+        flavor = "MADARA"
+    elif "themesia" in low or "class=\"bsx\"" in low or "class=\"utao\"" in low or "mangareader" in low:
+        flavor = "THEMESIA"
+    else:
+        return None
 
     # Prefer site's own favicon if source didn't provide one
     icon = c.get("iconUrl") or ""
