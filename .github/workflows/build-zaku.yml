@@ -55,6 +55,7 @@ jobs:
               AnimePaheZakuProvider) id="animepahe" ;;
               BlakiteZakuProvider)   id="blakitecine" ;;
               RoyalRoadZakuProvider) id="royalroad" ;;
+              BilibiliZakuProvider)  id="bilibili" ;;
               *) continue ;;
             esac
             echo "=== Building $id.zaku ($cls) ==="

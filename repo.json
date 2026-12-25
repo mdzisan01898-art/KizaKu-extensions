@@ -8,7 +8,7 @@
   "manifestVersion": 1,
   "pluginListUrl": "plugins.json",
   "iconMedia": {
-    "imageUrl": "https://raw.githubusercontent.com/mdzisan01898-art/KizaKu-extensions/main/icons/repo.png",
+    "imageUrl": "https://github.com/mdzisan01898-art.png",
     "preferredShape": "squircle"
   },
   "developers": [
@@ -19,7 +19,7 @@
       "role": "Maintainer",
       "github": "https://github.com/mdzisan01898-art",
       "profileMedia": {
-        "imageUrl": "https://raw.githubusercontent.com/mdzisan01898-art/KizaKu-extensions/main/icons/repo.png",
+        "imageUrl": "https://github.com/mdzisan01898-art.png",
         "preferredShape": "circle"
       }
     }

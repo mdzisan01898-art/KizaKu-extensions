@@ -105,9 +105,8 @@ class AnimePaheZakuProvider : ZakuProvider() {
                 title = title,
                 url = href,
                 posterUrl = img,
-                type = ZakuMediaType.ANIME,
-                posterHeaders = hdrs
-            )
+                type = ZakuMediaType.ANIME
+            ).withPosterHeaders(hdrs)
         }.distinctBy { it.url }
     }
 

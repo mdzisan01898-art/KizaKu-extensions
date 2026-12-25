@@ -183,13 +183,15 @@ class BlakiteZakuProvider : ZakuProvider() {
     override suspend fun resolveStreams(episodeOrMediaUrl: String): List<ZakuVideoStream> {
         val rid = episodeOrMediaUrl.removePrefix("rumble://").trim()
         if (rid.isBlank() || rid.contains("://")) return emptyList()
+        val uaHeader = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
         val raw = http.getText(
             "https://rumble.com/embedJS/u3/?request=video&ver=2&v=$rid",
-            mapOf("Referer" to "https://rumble.com/embed/$rid/", "Accept" to "application/json")
+            mapOf("Referer" to "https://rumble.com/embed/$rid/", "Accept" to "application/json", "User-Agent" to uaHeader)
         )
         if (!raw.trimStart().startsWith("{")) return emptyList()
         val ua = JSONObject(raw).optJSONObject("ua") ?: return emptyList()
         val streams = mutableListOf<ZakuVideoStream>()
+        val streamHdrs = mapOf("Referer" to "https://rumble.com/", "User-Agent" to uaHeader)
         ua.optJSONObject("hls")?.optJSONObject("auto")?.optString("url")
             ?.takeIf { it.startsWith("http") }?.let { hls ->
                 streams += ZakuVideoStream(
@@ -197,9 +199,22 @@ class BlakiteZakuProvider : ZakuProvider() {
                     serverName = "Blakite • Rumble HLS",
                     quality = "1080p",
                     isHls = true,
-                    headers = mapOf("Referer" to "https://rumble.com/")
+                    headers = streamHdrs
                 )
             }
-        return streams
+        val mp4Obj = ua.optJSONObject("mp4")
+        if (mp4Obj != null) {
+            for (q in listOf("1080", "720", "480", "360", "240")) {
+                val mp4Url = mp4Obj.optJSONObject(q)?.optString("url")?.takeIf { it.startsWith("http") } ?: continue
+                streams += ZakuVideoStream(
+                    url = mp4Url,
+                    serverName = "Blakite • Rumble MP4 ${q}p",
+                    quality = "${q}p",
+                    isHls = false,
+                    headers = streamHdrs
+                )
+            }
+        }
+        return streams.distinctBy { "${it.serverName}|${it.url}" }
     }
 }
