@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets
 
 /**
  * MovieLinkBD (.zaku) — 100% real https://qu8qwu.movielinkbd.cx only.
- * Live-verified: /type/movies, /type/series, /anime, /language/*, /genre/*, /search?q=,
+ * Live-verified: /type/movies, /type/series, /anime, language & genre shelves, /search?q=,
  * TMDB HD posters, and window.__PD2 HLS master.m3u8 (HTTP 200 #EXTM3U + fMP4 206 + subtitles).
  */
 class MovieLinkBdZakuProvider : ZakuProvider() {
