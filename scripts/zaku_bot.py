@@ -34,9 +34,11 @@ BLOCK_HOSTS = {
     "google.com", "play.google.com", "apps.apple.com", "anilist.co", "myanimelist.net", "t.me",
     "patreon.com", "ko-fi.com", "steam.com", "store.steampowered.com", "bilibili.com", "iq.com", "wetv.vip",
     "viki.com", "tubitv.com", "pluto.tv", "plex.tv", "archive.org", "wikipedia.org",
+    "toon18x.com", "toomics.com", "bookwalker.com", "global.manga-up.com", "mangaplaza.com",
+    "dcuniverseinfinite.com", "characterdesignreferences.com", "digimon.net", "holoearth.com",
 }
 
-NSFW_WORDS = {"hentai", "porn", "xxx", "nsfw", "nhentai", "e-hentai", "hitomi", "erotic", "yaoi", "bara", "r18", "18+", "adult", "sex", "smut", "doujin", "hanime", "rule34", "fakku", "luscious", "gelbooru", "danbooru", "pururin", "tsumino", "multporn", "imhentai", "hentaifox", "3hentai", "hentai2read"}
+NSFW_WORDS = {"hentai", "porn", "xxx", "nsfw", "nhentai", "e-hentai", "hitomi", "erotic", "yaoi", "bara", "r18", "18+", "18x", "adult", "sex", "smut", "doujin", "hanime", "rule34", "fakku", "luscious", "gelbooru", "danbooru", "pururin", "tsumino", "multporn", "imhentai", "hentaifox", "3hentai", "hentai2read"}
 
 MAX_TOTAL_BOT = 140
 TARGET_PER_CATEGORY = {"Manga": 80, "Anime": 30, "Novel": 20, "Movie": 15, "Series": 15}

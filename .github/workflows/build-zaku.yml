@@ -121,11 +121,16 @@ jobs:
 
           # 4. Package all flagship + bot .zaku archives & compute SHA-256 checksums!
           python3 - <<'PY'
-          import json, zipfile, hashlib, os
+          import json, zipfile, hashlib, os, glob
 
           FLAGSHIP = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili"}
           with open("plugins.json") as f:
               data = json.load(f)
+          active_ids = {p["id"] for p in data["plugins"]}
+          for old_z in glob.glob("dist/*.zaku"):
+              old_id = os.path.basename(old_z).removesuffix(".zaku")
+              if old_id not in active_ids:
+                  os.remove(old_z)
 
           bot_dex = open(".build/bot_merged_dex/classes.dex", "rb").read()
           built = 0
@@ -157,7 +162,7 @@ jobs:
         run: |
           git config user.name "kizaku-extension-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/*.zaku plugins.json bot-catalog.json providers/generated/GeneratedBotProviders.kt
+          git add -A dist plugins.json bot-catalog.json providers/generated/GeneratedBotProviders.kt
           if ! git diff --cached --quiet; then
             COUNT=$(python3 -c "import json; print(len(json.load(open('plugins.json'))['plugins']))")
             git commit -m "bot: sync & build $COUNT live-verified .zaku providers [skip ci]"
