@@ -78,8 +78,8 @@
       "internalName": "RoyalRoadZakuProvider",
       "name": "RoyalRoad Novels",
       "description": "Real royalroad.com web novels with 12+ genre/ranking shelves, HD covers & chapters (ABI-safe)",
-      "version": "1.2.0",
-      "versionCode": 3,
+      "version": "1.2.1",
+      "versionCode": 4,
       "apiVersion": 1,
       "baseUrl": "https://www.royalroad.com",
       "language": "en",
@@ -92,7 +92,7 @@
       "fileSize": 11698,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
-        "imageUrl": "icons/novels.png",
+        "imageUrl": "https://static.everythingmoe.com/icons/royalroad.png",
         "preferredShape": "squircle"
       }
     },
@@ -140,7 +140,7 @@
       "fileSize": 12708,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
-        "imageUrl": "https://freewebnovel.com/favicon.ico",
+        "imageUrl": "https://static.everythingmoe.com/icons/freewebnovel.png",
         "preferredShape": "squircle"
       }
     },
@@ -163,7 +163,7 @@
       "fileSize": 12781,
       "developerId": "mdzisan01898-art",
       "iconMedia": {
-        "imageUrl": "https://novelbin.com/favicon.ico",
+        "imageUrl": "https://static.everythingmoe.com/icons/novelbin.png",
         "preferredShape": "squircle"
       }
     },
@@ -212,6 +212,54 @@
       "developerId": "mdzisan01898-art",
       "iconMedia": {
         "imageUrl": "https://static.everythingmoe.com/icons/donghuastream.png",
+        "preferredShape": "squircle"
+      }
+    },
+    {
+      "id": "youtubeanime",
+      "internalName": "YouTubeAnimeZakuProvider",
+      "name": "YouTube Anime",
+      "description": "Official free anime from Muse Asia, Ani-One Asia, It's Anime, Tropics Asia & Pok\u00e9mon Asia (multi-quality HLS)",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "baseUrl": "https://www.youtube.com",
+      "language": "multi",
+      "categories": [
+        "Anime",
+        "Series",
+        "Movie"
+      ],
+      "entryClass": "com.kizaku.extensions.YouTubeAnimeZakuProvider",
+      "packageUrl": "dist/youtubeanime.zaku",
+      "sha256": "PENDING",
+      "fileSize": 0,
+      "developerId": "mdzisan01898-art",
+      "iconMedia": {
+        "imageUrl": "https://static.everythingmoe.com/icons/yt.png",
+        "preferredShape": "squircle"
+      }
+    },
+    {
+      "id": "mangakatana",
+      "internalName": "MangaKatanaZakuProvider",
+      "name": "MangaKatana",
+      "description": "Real mangakatana.com manga \u2014 12+ genre shelves, 165+ chapters & signed direct JPEG pages",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "baseUrl": "https://mangakatana.com",
+      "language": "en",
+      "categories": [
+        "Manga"
+      ],
+      "entryClass": "com.kizaku.extensions.MangaKatanaZakuProvider",
+      "packageUrl": "dist/mangakatana.zaku",
+      "sha256": "PENDING",
+      "fileSize": 0,
+      "developerId": "mdzisan01898-art",
+      "iconMedia": {
+        "imageUrl": "https://static.everythingmoe.com/icons/mangakatana.png",
         "preferredShape": "squircle"
       }
     },

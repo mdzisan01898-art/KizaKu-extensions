@@ -22,12 +22,13 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-FLAGSHIP_IDS = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream"}
+FLAGSHIP_IDS = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream", "mangakatana", "youtubeanime"}
 FLAGSHIP_HOSTS = {
     "mangafire.to", "animepahe.ch", "blakiteanime.buzz", "www.blakiteanime.buzz",
     "royalroad.com", "www.royalroad.com", "bilibili.tv", "www.bilibili.tv",
     "freewebnovel.com", "www.freewebnovel.com", "novelbin.com", "www.novelbin.com",
     "animexin.dev", "www.animexin.dev", "donghuastream.org", "www.donghuastream.org",
+    "mangakatana.com", "www.mangakatana.com", "youtube.com", "www.youtube.com",
 }
 
 BLOCK_HOSTS = {
