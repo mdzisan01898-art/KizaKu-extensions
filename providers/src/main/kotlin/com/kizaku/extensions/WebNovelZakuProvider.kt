@@ -87,8 +87,7 @@ class WebNovelZakuProvider : ZakuProvider() {
             if (bookId.isBlank() || title.isBlank()) continue
             val url = "$baseUrl/book/$bookId"
             if (out.containsKey(url)) continue
-            val upd = obj.optString("coverUpdateTime").takeIf { it.isNotBlank() && it != "0" }
-            val cover = "https://book-pic.webnovel.com/bookcover/$bookId/300/300.jpg" + if (upd != null) "?updateTime=$upd" else ""
+            val cover = "https://book-pic.webnovel.com/bookcover/$bookId?imageMogr2/thumbnail/300x|imageMogr2/quality/70!"
             val chNum = obj.optInt("chapterNum", 0)
             out[url] = ZakuMediaCard(
                 id = bookId,
@@ -109,8 +108,7 @@ class WebNovelZakuProvider : ZakuProvider() {
         val title = doc.selectFirst("meta[property=og:title]")?.attr("content")?.trim()
             ?.takeIf { it.isNotBlank() }
             ?: doc.selectFirst("h1, h2")?.text()?.trim().orEmpty().ifBlank { "Novel" }
-        val poster = doc.selectFirst("meta[property=og:image]")?.attr("content")?.takeIf { it.startsWith("http") }
-            ?: "https://book-pic.webnovel.com/bookcover/$bookId/300/300.jpg"
+        val poster = "https://book-pic.webnovel.com/bookcover/$bookId?imageMogr2/thumbnail/300x|imageMogr2/quality/70!"
         val synopsis = doc.selectFirst("meta[property=og:description]")?.attr("content")?.trim()
             ?: doc.selectFirst("div.det-abt p, .summary p")?.text()?.trim().orEmpty()
         val genres = doc.select("a[href*=/stories/novel-], a[href*=/category?categoryId=]")

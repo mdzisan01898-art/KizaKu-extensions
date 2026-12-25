@@ -76,6 +76,9 @@ jobs:
               HiAnimeZakuProvider)       id="hianime" ;;
               ReAnimeZakuProvider)       id="reanime" ;;
               WebNovelZakuProvider)      id="webnovel" ;;
+              MovieLinkBdZakuProvider)   id="movielinkbd" ;;
+              AnimeDekhoZakuProvider)    id="animedekho" ;;
+              AnimeHeavenZakuProvider)   id="animeheaven" ;;
               *) continue ;;
             esac
             echo "=== Building flagship $id.zaku ($cls) ==="
@@ -133,7 +136,7 @@ jobs:
           python3 - <<'PY'
           import json, zipfile, hashlib, os, glob
 
-          FLAGSHIP = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream", "mangakatana", "youtubeanime", "animekai", "hianime", "reanime", "webnovel"}
+          FLAGSHIP = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream", "mangakatana", "youtubeanime", "animekai", "hianime", "reanime", "webnovel", "movielinkbd", "animedekho", "animeheaven"}
           with open("plugins.json") as f:
               data = json.load(f)
           active_ids = {p["id"] for p in data["plugins"]}

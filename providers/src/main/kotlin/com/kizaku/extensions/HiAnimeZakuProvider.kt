@@ -19,6 +19,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URI
+import java.net.URLDecoder
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import javax.crypto.Cipher
@@ -225,12 +226,58 @@ class HiAnimeZakuProvider : ZakuProvider() {
         val out = mutableListOf<ZakuVideoStream>()
         val seen = HashSet<String>()
         for ((embed, label) in targets) {
-            if ("megaplay" in embed.lowercase() || "vidtube" in embed.lowercase()) {
-                val s = resolveMegaPlay(embed, "$baseUrl/", label)
-                if (s != null && seen.add(s.url)) out += s
+            val low = embed.lowercase()
+            val s = when {
+                "megaplay" in low || "vidtube" in low -> resolveMegaPlay(embed, "$baseUrl/", label)
+                "zokoanime." in low -> resolveZokoAnime(embed, "$baseUrl/", label)
+                else -> null
             }
+            if (s != null && seen.add(s.url)) out += s
         }
         return out
+    }
+
+    private suspend fun resolveZokoAnime(embedUrl: String, referer: String, label: String): ZakuVideoStream? {
+        return runCatching {
+            val html = http.getText(embedUrl, mapOf("Referer" to referer, "User-Agent" to ua))
+            val blob = Regex("window\\.__P\\s*=\\s*\"([^\"]+)\"").find(html)?.groupValues?.get(1) ?: return null
+            val key = "otaku-embed-v1"
+            val rawBytes = Base64.decode(blob, Base64.DEFAULT)
+            val xorChars = CharArray(rawBytes.size) { i ->
+                ((rawBytes[i].toInt() and 0xFF) xor key[i % key.length].code).toChar()
+            }
+            val decodedJson = URLDecoder.decode(String(xorChars), StandardCharsets.UTF_8.name())
+            val root = JSONObject(decodedJson)
+            val src = root.optString("src").ifBlank { root.optString("backup_src") }
+            if (!src.startsWith("http")) return null
+            val subs = mutableListOf<ZakuSubtitleTrack>()
+            val subArr = root.optJSONArray("subtitles")
+            if (subArr != null) {
+                for (i in 0 until subArr.length()) {
+                    val t = subArr.optJSONObject(i) ?: continue
+                    val f = t.optString("src")
+                    if (f.startsWith("http")) {
+                        val lbl = t.optString("label", "English")
+                        subs += ZakuSubtitleTrack(
+                            language = t.optString("lang", lbl),
+                            label = lbl,
+                            url = f,
+                            format = if (f.endsWith(".srt", true)) "srt" else "vtt"
+                        )
+                    }
+                }
+            }
+            val u = URI(embedUrl)
+            val host = "${u.scheme}://${u.authority}"
+            ZakuVideoStream(
+                url = src,
+                serverName = "$label • Zoko (HLS)",
+                quality = "1080p",
+                isHls = true,
+                headers = mapOf("Referer" to "$host/", "Origin" to host, "User-Agent" to ua),
+                subtitles = subs
+            )
+        }.getOrNull()
     }
 
     private fun extractAnimeArray(node: Any?): JSONArray? = when (node) {
@@ -358,7 +405,7 @@ class HiAnimeZakuProvider : ZakuProvider() {
             if (m3u8.isNullOrBlank() || !m3u8.startsWith("http")) return null
             ZakuVideoStream(
                 url = m3u8,
-                serverName = "$name • $label (HLS)",
+                serverName = "$label (HLS)",
                 quality = "1080p",
                 isHls = true,
                 headers = mapOf("Referer" to "$host/", "Origin" to host, "User-Agent" to ua),

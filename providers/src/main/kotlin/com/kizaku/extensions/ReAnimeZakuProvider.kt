@@ -345,10 +345,10 @@ class ReAnimeZakuProvider : ZakuProvider() {
 
             ZakuVideoStream(
                 url = proxyUrl,
-                serverName = "$name • $label (FlixCloud HLS)",
+                serverName = "$label (FlixCloud HLS)",
                 quality = "1080p",
                 isHls = true,
-                headers = emptyMap(),
+                headers = mapOf("Referer" to "$host/", "Origin" to host, "User-Agent" to ua),
                 subtitles = subs
             )
         }.getOrNull()
@@ -650,9 +650,13 @@ class ReAnimeZakuProvider : ZakuProvider() {
                 runCatching {
                     val reader = BufferedReader(InputStreamReader(s.getInputStream(), StandardCharsets.US_ASCII))
                     val reqLine = reader.readLine() ?: return
+                    var rangeHeader: String? = null
                     while (true) {
                         val h = reader.readLine()
                         if (h.isNullOrEmpty()) break
+                        if (h.startsWith("Range:", ignoreCase = true)) {
+                            rangeHeader = h.substringAfter(":").trim()
+                        }
                     }
                     val path = reqLine.split(" ").getOrNull(1).orEmpty()
                     val kind = path.substringAfter("/").substringBefore("?")
@@ -675,30 +679,59 @@ class ReAnimeZakuProvider : ZakuProvider() {
                         .header("User-Agent", entry.ua)
                         .header("Referer", entry.referer)
                         .header("Origin", entry.origin)
+                        .apply {
+                            if (rangeHeader != null) header("Range", rangeHeader)
+                        }
                         .build()
-                    val raw = entry.http.okHttp.newCall(req).execute().use { resp ->
-                        if (!resp.isSuccessful) {
+                    entry.http.okHttp.newCall(req).execute().use { resp ->
+                        if (!resp.isSuccessful && resp.code != 206) {
                             writeResp(s, resp.code, "text/plain", "Upstream ${resp.code}".toByteArray(Charsets.UTF_8))
                             return
                         }
-                        resp.body?.bytes() ?: ByteArray(0)
-                    }
-                    if (kind == "key") {
-                        writeResp(s, 200, "application/octet-stream", raw)
-                        return
-                    }
-                    val text = String(raw, Charsets.UTF_8).trim()
-                    val decoded = if (text.startsWith("#EXTM3U")) {
-                        text
-                    } else {
-                        val b = Base64.decode(text, Base64.DEFAULT)
-                        for (i in b.indices) {
-                            b[i] = (b[i].toInt() xor (entry.xorKey[i % entry.xorKey.size].toInt() and 0xFF)).toByte()
+                        if (kind == "seg") {
+                            val cl = resp.header("Content-Length")
+                            val cr = resp.header("Content-Range")
+                            val statusText = if (resp.code == 206) "Partial Content" else "OK"
+                            val hdr = buildString {
+                                append("HTTP/1.1 ${resp.code} $statusText\r\n")
+                                append("Content-Type: video/mp2t\r\n")
+                                if (!cl.isNullOrBlank()) append("Content-Length: $cl\r\n")
+                                if (!cr.isNullOrBlank()) append("Content-Range: $cr\r\n")
+                                append("Accept-Ranges: bytes\r\n")
+                                append("Access-Control-Allow-Origin: *\r\n")
+                                append("Connection: close\r\n\r\n")
+                            }
+                            val out = s.getOutputStream()
+                            out.write(hdr.toByteArray(Charsets.US_ASCII))
+                            resp.body?.byteStream()?.use { input ->
+                                val buf = ByteArray(32768)
+                                while (true) {
+                                    val n = input.read(buf)
+                                    if (n <= 0) break
+                                    out.write(buf, 0, n)
+                                }
+                            }
+                            out.flush()
+                            return
                         }
-                        String(b, Charsets.UTF_8)
+                        val raw = resp.body?.bytes() ?: ByteArray(0)
+                        if (kind == "key") {
+                            writeResp(s, 200, "application/octet-stream", raw)
+                            return
+                        }
+                        val text = String(raw, Charsets.UTF_8).trim()
+                        val decoded = if (text.startsWith("#EXTM3U")) {
+                            text
+                        } else {
+                            val b = Base64.decode(text, Base64.DEFAULT)
+                            for (i in b.indices) {
+                                b[i] = (b[i].toInt() xor (entry.xorKey[i % entry.xorKey.size].toInt() and 0xFF)).toByte()
+                            }
+                            String(b, Charsets.UTF_8)
+                        }
+                        val rewritten = rewritePlaylist(decoded, target, port, sid)
+                        writeResp(s, 200, "application/vnd.apple.mpegurl", rewritten.toByteArray(Charsets.UTF_8))
                     }
-                    val rewritten = rewritePlaylist(decoded, target, port, sid)
-                    writeResp(s, 200, "application/vnd.apple.mpegurl", rewritten.toByteArray(Charsets.UTF_8))
                 }
             }
         }
@@ -717,7 +750,8 @@ class ReAnimeZakuProvider : ZakuProvider() {
                     }
                     else -> {
                         val abs = base.resolve(trimmed).toString()
-                        if (abs.contains(".m3u8", true)) buildProxyUrl(p, sid, "m3u8", abs) else abs
+                        val k = if (abs.contains(".m3u8", true)) "m3u8" else "seg"
+                        buildProxyUrl(p, sid, k, abs)
                     }
                 }
             }
