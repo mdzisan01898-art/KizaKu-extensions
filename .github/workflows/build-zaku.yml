@@ -1,11 +1,15 @@
-name: Build .zaku Extensions
+name: KizaKu Extension Bot & Build
 
 on:
+  schedule:
+    - cron: '0 3 * * *'
   push:
     branches: [ main ]
     paths:
       - 'sdk/**'
+      - 'engines/**'
       - 'providers/**'
+      - 'scripts/zaku_bot.py'
       - '.github/workflows/build-zaku.yml'
   workflow_dispatch:
 
@@ -35,7 +39,10 @@ jobs:
           curl -fsSL -o .deps/coroutines-core.jar https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.jar
           cp .deps/kotlinc/lib/kotlin-stdlib.jar .deps/kotlin-stdlib.jar
 
-      - name: Compile SDK & package each .zaku provider (classes.dex)
+      - name: Run KizaKu Extension Bot (EverythingMoe + Keiyoushi live probe)
+        run: python3 scripts/zaku_bot.py
+
+      - name: Compile SDK, Shared Engines, Flagship & ALL Bot .zaku Providers
         run: |
           set -euo pipefail
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -n1)
@@ -44,10 +51,13 @@ jobs:
           echo "Using D8_BIN=$D8_BIN"
 
           CP="$ANDROID_JAR:.deps/okhttp.jar:.deps/okio.jar:.deps/jsoup.jar:.deps/coroutines-core.jar:.deps/kotlin-stdlib.jar"
-          mkdir -p .build/sdk dist
+          mkdir -p .build/sdk .build/engines .build/bot dist
+
+          # 1. Compile SDK
           .deps/kotlinc/bin/kotlinc sdk/src/main/kotlin/com/kizaku/sdk/*.kt \
             -jvm-target 11 -cp "$CP" -d .build/sdk
 
+          # 2. Compile 5 flagship hand-crafted providers individually
           for kt in providers/src/main/kotlin/com/kizaku/extensions/*.kt; do
             cls=$(basename "$kt" .kt)
             case "$cls" in
@@ -58,12 +68,9 @@ jobs:
               BilibiliZakuProvider)  id="bilibili" ;;
               *) continue ;;
             esac
-            echo "=== Building $id.zaku ($cls) ==="
-            rm -rf ".build/$id" && mkdir -p ".build/$id/classes" ".build/$id/dex" ".build/$id/pkg"
-            .deps/kotlinc/bin/kotlinc "$kt" \
-              -jvm-target 11 -cp "$CP:.build/sdk" -d ".build/$id/classes"
-
-            # Convert ONLY the provider's classes into classes.dex (host app already ships the SDK & OkHttp/Jsoup!)
+            echo "=== Building flagship $id.zaku ($cls) ==="
+            rm -rf ".build/$id" && mkdir -p ".build/$id/classes" ".build/$id/dex"
+            .deps/kotlinc/bin/kotlinc "$kt" -jvm-target 11 -cp "$CP:.build/sdk" -d ".build/$id/classes"
             "$D8_BIN" --min-api 24 --lib "$ANDROID_JAR" \
               --classpath .build/sdk \
               --classpath .deps/okhttp.jar \
@@ -73,33 +80,86 @@ jobs:
               --classpath .deps/kotlin-stdlib.jar \
               --output ".build/$id/dex" \
               $(find ".build/$id/classes" -name '*.class')
+          done
 
-            python3 - "$id" <<'PY'
-          import json, zipfile, hashlib, os, sys
-          pid = sys.argv[1]
+          # 3. Compile shared Universal engines + ALL 100+ bot providers in ONE fast kotlinc pass!
+          echo "=== Compiling UniversalZakuEngines + GeneratedBotProviders ==="
+          .deps/kotlinc/bin/kotlinc engines/*.kt -jvm-target 11 -cp "$CP:.build/sdk" -d .build/engines
+          .deps/kotlinc/bin/kotlinc providers/generated/GeneratedBotProviders.kt -jvm-target 11 -cp "$CP:.build/sdk:.build/engines" -d .build/bot
+
+          # Pre-dex the shared engine classes ONCE into a reusable dex zip so packaging 100+ .zaku files takes < 5 seconds!
+          mkdir -p .build/engines_dex
+          "$D8_BIN" --min-api 24 --lib "$ANDROID_JAR" \
+            --classpath .build/sdk \
+            --classpath .deps/okhttp.jar \
+            --classpath .deps/okio.jar \
+            --classpath .deps/jsoup.jar \
+            --classpath .deps/coroutines-core.jar \
+            --classpath .deps/kotlin-stdlib.jar \
+            --output .build/engines_dex \
+            $(find .build/engines -name '*.class')
+
+          # Pre-dex ALL bot subclasses in ONE d8 call (tiny classes!) — super fast!
+          mkdir -p .build/bot_all_dex
+          "$D8_BIN" --min-api 24 --lib "$ANDROID_JAR" \
+            --classpath .build/sdk \
+            --classpath .build/engines \
+            --classpath .deps/okhttp.jar \
+            --classpath .deps/okio.jar \
+            --classpath .deps/jsoup.jar \
+            --classpath .deps/coroutines-core.jar \
+            --classpath .deps/kotlin-stdlib.jar \
+            --output .build/bot_all_dex \
+            $(find .build/bot -name '*.class')
+
+          # Merge engines + all bot classes into ONE single reusable dex for bot packages!
+          mkdir -p .build/bot_merged_dex
+          "$D8_BIN" --min-api 24 --lib "$ANDROID_JAR" \
+            --output .build/bot_merged_dex \
+            .build/engines_dex/classes.dex \
+            .build/bot_all_dex/classes.dex
+
+          # 4. Package all flagship + bot .zaku archives & compute SHA-256 checksums!
+          python3 - <<'PY'
+          import json, zipfile, hashlib, os
+
+          FLAGSHIP = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili"}
           with open("plugins.json") as f:
               data = json.load(f)
-          rec = next(p for p in data["plugins"] if p["id"] == pid)
-          zpath = f"dist/{pid}.zaku"
-          with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-              z.writestr("manifest.json", json.dumps(rec, indent=2))
-              z.write(f".build/{pid}/dex/classes.dex", "classes.dex")
-          raw = open(zpath, "rb").read()
-          rec["sha256"] = hashlib.sha256(raw).hexdigest()
-          rec["fileSize"] = len(raw)
+
+          bot_dex = open(".build/bot_merged_dex/classes.dex", "rb").read()
+          built = 0
+          for rec in data["plugins"]:
+              pid = rec["id"]
+              zpath = f"dist/{pid}.zaku"
+              if pid in FLAGSHIP:
+                  dex_path = f".build/{pid}/dex/classes.dex"
+                  if not os.path.exists(dex_path):
+                      continue
+                  dex_bytes = open(dex_path, "rb").read()
+              else:
+                  dex_bytes = bot_dex
+              with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+                  z.writestr("manifest.json", json.dumps(rec, indent=2))
+                  z.writestr("classes.dex", dex_bytes)
+              raw = open(zpath, "rb").read()
+              rec["sha256"] = hashlib.sha256(raw).hexdigest()
+              rec["fileSize"] = len(raw)
+              built += 1
+
           with open("plugins.json", "w") as f:
               json.dump(data, f, indent=2)
               f.write("\n")
-          print(f"Packaged {zpath} ({len(raw)} bytes, sha256={rec['sha256'][:16]}...)")
+          print(f"Packaged {built} total .zaku providers (bot shared dex = {len(bot_dex)} bytes)!")
           PY
-          done
 
-      - name: Commit built .zaku packages & updated plugins.json
+      - name: Commit built .zaku packages & updated catalog
         run: |
-          git config user.name "github-actions[bot]"
+          git config user.name "kizaku-extension-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/*.zaku plugins.json
+          git add dist/*.zaku plugins.json bot-catalog.json providers/generated/GeneratedBotProviders.kt
           if ! git diff --cached --quiet; then
-            git commit -m "Build .zaku extension packages [skip ci]"
+            COUNT=$(python3 -c "import json; print(len(json.load(open('plugins.json'))['plugins']))")
+            git commit -m "bot: sync & build $COUNT live-verified .zaku providers [skip ci]"
             git push
           fi
