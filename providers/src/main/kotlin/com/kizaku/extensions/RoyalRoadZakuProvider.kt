@@ -87,7 +87,6 @@ class RoyalRoadZakuProvider : ZakuProvider() {
             if (it.tagName() == "meta") it.attr("content") else it.text()
         }.orEmpty().trim()
         val genres = doc.select("span.tags a.fiction-tag").map { it.text().trim() }.filter { it.isNotBlank() }.distinct()
-        val authors = doc.select("h4 a[href*=/profile/]").map { it.text().trim() }.filter { it.isNotBlank() }.distinct()
         return ZakuMediaDetails(
             id = Regex("/fiction/(\\d+)").find(fullUrl)?.groupValues?.get(1) ?: fullUrl,
             title = title,
@@ -95,8 +94,7 @@ class RoyalRoadZakuProvider : ZakuProvider() {
             type = ZakuMediaType.NOVEL,
             posterUrl = poster,
             synopsis = synopsis,
-            genres = genres,
-            authors = authors
+            genres = genres
         )
     }
 
@@ -107,13 +105,11 @@ class RoyalRoadZakuProvider : ZakuProvider() {
             val a = tr.selectFirst("a[href*=/chapter/]") ?: return@mapIndexedNotNull null
             val href = resolveAbsoluteUrl(a.attr("href"))
             val name = a.text().trim().ifBlank { "Chapter ${idx + 1}" }
-            val date = tr.selectFirst("time")?.text()?.trim()?.takeIf { it.isNotBlank() }
             ZakuChapter(
                 id = Regex("/chapter/(\\d+)").find(href)?.groupValues?.get(1) ?: href,
                 number = (idx + 1).toDouble(),
                 name = name,
-                url = href,
-                dateLabel = date
+                url = href
             )
         }.distinctBy { it.url }
     }

@@ -265,7 +265,7 @@ class BilibiliZakuProvider : ZakuProvider() {
                         val st = arr.optJSONObject(i) ?: continue
                         val u = st.optString("url").takeIf { it.startsWith("http") } ?: continue
                         val lang = st.optString("lang").ifBlank { st.optString("lang_key", "English") }
-                        subs += ZakuSubtitleTrack(language = lang, label = lang, url = u, headers = hdrs)
+                        subs += ZakuSubtitleTrack(language = lang, label = lang, url = u, format = "ass")
                     }
                 }
             }
