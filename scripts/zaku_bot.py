@@ -22,7 +22,7 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-FLAGSHIP_IDS = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream", "mangakatana", "youtubeanime", "animekai", "hianime", "reanime", "webnovel", "movielinkbd", "animedekho", "animeheaven"}
+FLAGSHIP_IDS = {"mangafire", "animepahe", "blakitecine", "royalroad", "bilibili", "freewebnovel", "novelbin", "animexin", "donghuastream", "mangakatana", "youtubeanime", "animekai", "hianime", "reanime", "webnovel", "movielinkbd", "animedekho", "animeheaven", "anipm", "vegasmovies"}
 FLAGSHIP_HOSTS = {
     "mangafire.to", "animepahe.ch", "blakiteanime.buzz", "www.blakiteanime.buzz",
     "royalroad.com", "www.royalroad.com", "bilibili.tv", "www.bilibili.tv",
@@ -32,7 +32,8 @@ FLAGSHIP_HOSTS = {
     "animekai.be", "www.animekai.be", "hianimes.se", "www.hianimes.se",
     "reanime.cz", "www.reanime.cz", "m.webnovel.com", "webnovel.com", "www.webnovel.com",
     "qu8qwu.movielinkbd.cx", "movielinkbd.cx", "animedekho.tv", "www.animedekho.tv",
-    "animeheaven.me", "www.animeheaven.me",
+    "animeheaven.me", "www.animeheaven.me", "anipm.pk", "www.anipm.pk",
+    "vegasmovies.top", "www.vegasmovies.top",
 }
 
 BLOCK_HOSTS = {
