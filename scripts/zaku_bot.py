@@ -42,14 +42,14 @@ MAX_TOTAL_BOT = 140
 TARGET_PER_CATEGORY = {"Manga": 80, "Anime": 30, "Novel": 20, "Movie": 15, "Series": 15}
 
 
-def fetch_url(url, timeout=8):
+def fetch_url(url, timeout=8, max_bytes=300_000):
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
         "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
     })
     with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-        raw = resp.read(250_000)
+        raw = resp.read(max_bytes)
         return resp.status, resp.geturl(), raw.decode("utf-8", "replace")
 
 
@@ -133,7 +133,7 @@ def harvest_everythingmoe():
 
 def harvest_keiyoushi():
     print("[bot] Fetching keiyoushi/extensions repo/index.json...")
-    _, _, raw = fetch_url("https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json", timeout=20)
+    _, _, raw = fetch_url("https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json", timeout=25, max_bytes=12_000_000)
     data = json.loads(raw)
     exts = data.get("extensionList", {}).get("extensions", [])
     candidates = []
