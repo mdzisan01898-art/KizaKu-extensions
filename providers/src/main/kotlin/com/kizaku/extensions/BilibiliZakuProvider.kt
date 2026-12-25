@@ -118,7 +118,8 @@ class BilibiliZakuProvider : ZakuProvider() {
         for (i in 0 until arr.length()) {
             val it = arr.optJSONObject(i) ?: continue
             val sid = it.optString("season_id").takeIf { s -> s.isNotBlank() && s != "0" } ?: continue
-            val title = it.optString("title").replace(Regex("<[^>]+>"), "").trim().ifBlank { continue }
+            val title = it.optString("title").replace(Regex("<[^>]+>"), "").trim()
+            if (title.isBlank()) continue
             val cover = it.optString("cover").takeIf { c -> c.startsWith("http") }
             out += ZakuMediaCard(
                 id = "ogv:$sid",
@@ -143,7 +144,8 @@ class BilibiliZakuProvider : ZakuProvider() {
             for (i in 0 until items.length()) {
                 val it = items.optJSONObject(i) ?: continue
                 val aid = it.optString("aid").takeIf { s -> s.isNotBlank() && s != "0" } ?: continue
-                val title = it.optString("title").replace(Regex("<[^>]+>"), "").trim().ifBlank { continue }
+                val title = it.optString("title").replace(Regex("<[^>]+>"), "").trim()
+            if (title.isBlank()) continue
                 val cover = it.optString("cover").takeIf { c -> c.startsWith("http") }
                 out += ZakuMediaCard(
                     id = "ugc:$aid",
@@ -185,6 +187,7 @@ class BilibiliZakuProvider : ZakuProvider() {
                 title = "Bilibili Video $aid",
                 url = fullUrl,
                 type = ZakuMediaType.MOVIE,
+                posterUrl = null,
                 directPlayUrl = "bili-aid://$aid"
             )
         }
