@@ -1,15 +1,15 @@
 {
-  "totalProviders": 59,
-  "flagshipCount": 15,
-  "botCount": 44,
+  "totalProviders": 61,
+  "flagshipCount": 18,
+  "botCount": 43,
   "categories": {
-    "Manga": 44,
+    "Manga": 43,
     "Anime": 0,
     "Novel": 0,
     "Movie": 0,
     "Series": 0
   },
-  "liveVerifiedPool": 44,
+  "liveVerifiedPool": 43,
   "providers": [
     {
       "id": "em_toonily",
@@ -102,15 +102,6 @@
       "baseUrl": "https://linkmanga.com"
     },
     {
-      "id": "em_asterscans",
-      "class": "Bot_EmAsterscans",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmAsterscans",
-      "category": "Manga",
-      "flavor": "THEMESIA",
-      "source": "keiyoushi",
-      "baseUrl": "https://asterscans.com"
-    },
-    {
       "id": "em_mangadass",
       "class": "Bot_EmMangadass",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmMangadass",
@@ -127,6 +118,15 @@
       "flavor": "THEMESIA",
       "source": "keiyoushi",
       "baseUrl": "https://evascans.net"
+    },
+    {
+      "id": "em_asterscans",
+      "class": "Bot_EmAsterscans",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmAsterscans",
+      "category": "Manga",
+      "flavor": "THEMESIA",
+      "source": "keiyoushi",
+      "baseUrl": "https://asterscans.com"
     },
     {
       "id": "em_mangadistrict",
@@ -190,15 +190,6 @@
       "flavor": "MADARA",
       "source": "keiyoushi",
       "baseUrl": "https://gourmetsupremacy.com"
-    },
-    {
-      "id": "em_iromanga",
-      "class": "Bot_EmIromanga",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmIromanga",
-      "category": "Manga",
-      "flavor": "MADARA",
-      "source": "keiyoushi",
-      "baseUrl": "https://iromanga.com"
     },
     {
       "id": "em_madaradex",
