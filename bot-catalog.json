@@ -9,7 +9,7 @@
     "Movie": 4,
     "Series": 9
   },
-  "liveVerifiedPool": 191,
+  "liveVerifiedPool": 187,
   "providers": [
     {
       "id": "em_animexin",
@@ -192,15 +192,6 @@
       "baseUrl": "https://www.manganato.gg"
     },
     {
-      "id": "em_toon18x",
-      "class": "Bot_EmToon18X",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmToon18X",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "everythingmoe",
-      "baseUrl": "https://toon18x.com"
-    },
-    {
       "id": "em_donghuanation",
       "class": "Bot_EmDonghuanation",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmDonghuanation",
@@ -217,15 +208,6 @@
       "flavor": "GENERIC",
       "source": "everythingmoe",
       "baseUrl": "https://mangakatana.com"
-    },
-    {
-      "id": "em_toomics",
-      "class": "Bot_EmToomics",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmToomics",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "everythingmoe",
-      "baseUrl": "https://toomics.com"
     },
     {
       "id": "em_novelphoenix",
@@ -327,15 +309,6 @@
       "baseUrl": "https://wuxia.click"
     },
     {
-      "id": "em_bookwalker",
-      "class": "Bot_EmBookwalker",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmBookwalker",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "everythingmoe",
-      "baseUrl": "https://bookwalker.com"
-    },
-    {
       "id": "em_freewebnovel",
       "class": "Bot_EmFreewebnovel",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmFreewebnovel",
@@ -381,15 +354,6 @@
       "baseUrl": "https://dramaday.me"
     },
     {
-      "id": "em_noveldex",
-      "class": "Bot_EmNoveldex",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmNoveldex",
-      "category": "Novel",
-      "flavor": "GENERIC",
-      "source": "everythingmoe",
-      "baseUrl": "https://noveldex.io"
-    },
-    {
       "id": "em_anv",
       "class": "Bot_EmAnv",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmAnv",
@@ -433,6 +397,15 @@
       "flavor": "GENERIC",
       "source": "everythingmoe",
       "baseUrl": "https://onlykdrama.top"
+    },
+    {
+      "id": "em_noveldex",
+      "class": "Bot_EmNoveldex",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmNoveldex",
+      "category": "Novel",
+      "flavor": "GENERIC",
+      "source": "everythingmoe",
+      "baseUrl": "https://noveldex.io"
     },
     {
       "id": "em_aquamanga",
@@ -516,6 +489,15 @@
       "baseUrl": "https://mangadass.com"
     },
     {
+      "id": "em_akazascans",
+      "class": "Bot_EmAkazascans",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmAkazascans",
+      "category": "Manga",
+      "flavor": "THEMESIA",
+      "source": "keiyoushi",
+      "baseUrl": "https://akazascans.org"
+    },
+    {
       "id": "em_asterscans",
       "class": "Bot_EmAsterscans",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmAsterscans",
@@ -532,15 +514,6 @@
       "flavor": "MADARA",
       "source": "keiyoushi",
       "baseUrl": "https://mangadistrict.com"
-    },
-    {
-      "id": "em_akazascans",
-      "class": "Bot_EmAkazascans",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmAkazascans",
-      "category": "Manga",
-      "flavor": "THEMESIA",
-      "source": "keiyoushi",
-      "baseUrl": "https://akazascans.org"
     },
     {
       "id": "em_manhuausunoriginal",
@@ -669,6 +642,15 @@
       "baseUrl": "https://mangagg.com"
     },
     {
+      "id": "em_manhwafan",
+      "class": "Bot_EmManhwafan",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmManhwafan",
+      "category": "Manga",
+      "flavor": "MADARA",
+      "source": "keiyoushi",
+      "baseUrl": "https://www.manhwafan.com"
+    },
+    {
       "id": "em_gakamangas",
       "class": "Bot_EmGakamangas",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmGakamangas",
@@ -768,15 +750,6 @@
       "baseUrl": "https://hunlightcomics.com"
     },
     {
-      "id": "em_mangaowliounoriginal",
-      "class": "Bot_EmMangaowliounoriginal",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmMangaowliounoriginal",
-      "category": "Manga",
-      "flavor": "MADARA",
-      "source": "keiyoushi",
-      "baseUrl": "https://mangaowl.io"
-    },
-    {
       "id": "em_lhtranslation",
       "class": "Bot_EmLhtranslation",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmLhtranslation",
@@ -784,15 +757,6 @@
       "flavor": "MADARA",
       "source": "keiyoushi",
       "baseUrl": "https://lhtranslation.net"
-    },
-    {
-      "id": "em_mangaup",
-      "class": "Bot_EmMangaup",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmMangaup",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "keiyoushi",
-      "baseUrl": "https://global.manga-up.com"
     },
     {
       "id": "em_dankefrslesen",
@@ -840,15 +804,6 @@
       "baseUrl": "https://dashtoon.com"
     },
     {
-      "id": "em_characterdesignreference",
-      "class": "Bot_EmCharacterdesignreference",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmCharacterdesignreference",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "keiyoushi",
-      "baseUrl": "https://characterdesignreferences.com"
-    },
-    {
       "id": "em_inkwell",
       "class": "Bot_EmInkwell",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmInkwell",
@@ -892,24 +847,6 @@
       "flavor": "GENERIC",
       "source": "keiyoushi",
       "baseUrl": "https://lemoon.io"
-    },
-    {
-      "id": "em_mangaplaza",
-      "class": "Bot_EmMangaplaza",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmMangaplaza",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "keiyoushi",
-      "baseUrl": "https://mangaplaza.com"
-    },
-    {
-      "id": "em_dcuniverseinfinite",
-      "class": "Bot_EmDcuniverseinfinite",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmDcuniverseinfinite",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "keiyoushi",
-      "baseUrl": "https://www.dcuniverseinfinite.com"
     },
     {
       "id": "em_gunnerkriggcourt",
@@ -984,24 +921,6 @@
       "baseUrl": "https://demonicscans.org"
     },
     {
-      "id": "em_digimonweb",
-      "class": "Bot_EmDigimonweb",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmDigimonweb",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "keiyoushi",
-      "baseUrl": "https://digimon.net"
-    },
-    {
-      "id": "em_holonometria",
-      "class": "Bot_EmHolonometria",
-      "fqcn": "com.kizaku.extensions.bot.Bot_EmHolonometria",
-      "category": "Manga",
-      "flavor": "GENERIC",
-      "source": "keiyoushi",
-      "baseUrl": "https://holoearth.com"
-    },
-    {
       "id": "em_kaliscansorgunoriginal",
       "class": "Bot_EmKaliscansorgunoriginal",
       "fqcn": "com.kizaku.extensions.bot.Bot_EmKaliscansorgunoriginal",
@@ -1009,6 +928,87 @@
       "flavor": "GENERIC",
       "source": "keiyoushi",
       "baseUrl": "https://kaliscans.org"
+    },
+    {
+      "id": "em_mangatown",
+      "class": "Bot_EmMangatown",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmMangatown",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://www.mangatown.com"
+    },
+    {
+      "id": "em_kmanga",
+      "class": "Bot_EmKmanga",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmKmanga",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://kmanga.kodansha.com"
+    },
+    {
+      "id": "em_manhuaplusunoriginal",
+      "class": "Bot_EmManhuaplusunoriginal",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmManhuaplusunoriginal",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://manhuaplus.org"
+    },
+    {
+      "id": "em_achymanga",
+      "class": "Bot_EmAchymanga",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmAchymanga",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://achymanga.online"
+    },
+    {
+      "id": "em_mangadna",
+      "class": "Bot_EmMangadna",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmMangadna",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://mangadna.com"
+    },
+    {
+      "id": "em_colorizedmangas",
+      "class": "Bot_EmColorizedmangas",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmColorizedmangas",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://colorizedmangas.com"
+    },
+    {
+      "id": "em_magusmanga",
+      "class": "Bot_EmMagusmanga",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmMagusmanga",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://magustoon.org"
+    },
+    {
+      "id": "em_ithinkilikeyou",
+      "class": "Bot_EmIthinkilikeyou",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmIthinkilikeyou",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://ithinkilikeyou.net"
+    },
+    {
+      "id": "em_luminaretranslations",
+      "class": "Bot_EmLuminaretranslations",
+      "fqcn": "com.kizaku.extensions.bot.Bot_EmLuminaretranslations",
+      "category": "Manga",
+      "flavor": "GENERIC",
+      "source": "keiyoushi",
+      "baseUrl": "https://luminaretranslations.com"
     }
   ]
 }
